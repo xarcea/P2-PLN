@@ -43,7 +43,7 @@ def normalize_text(text):
     
     text = text.lower()
     tokens = word_tokenize(text)
-    tokens = [token for token in tokens if re.match(r'^[a-zA-Z0-9-]*[a-zA-Z0-9][a-zA-Z0-9-]*$', token)]
+    # tokens = [token for token in tokens if re.match(r'^[a-zA-Z0-9-]*[a-zA-Z0-9][a-zA-Z0-9-]*$', token)]
     
     tagged_tokens = pos_tag(tokens)
     filtered_tokens = [(token, tag) for token, tag in tagged_tokens if not is_stop_word_category(tag)]
