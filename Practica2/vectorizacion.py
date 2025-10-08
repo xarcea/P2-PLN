@@ -25,14 +25,19 @@ def create_vectorizer(representation_type, n_gram_range):
         # return TfidfVectorizer(token_pattern=token_pattern, ngram_range=n_gram_range)
         return TfidfVectorizer(ngram_range=n_gram_range)
 
-def save_vectorization_results(X, source, column, char, representation):
+def save_vectorization_results(X, vectorizer, source, column, char, representation):
     pkl_dir = "./pkl_files"
     os.makedirs(pkl_dir, exist_ok=True)
     
     pkl_filename = os.path.join(pkl_dir, f"{source}_{column}_{char}_{representation}.pkl")
     
+    data = {
+        'matrix': X,
+        'vectorizer': vectorizer
+    }
+    
     with open(pkl_filename, 'wb') as f:
-        pickle.dump(X, f)
+        pickle.dump(data, f)
     
     print(f"Archivo {pkl_filename} generado correctamente")
 
@@ -69,14 +74,14 @@ def process_corpus(source):
                     vectorizer = create_vectorizer(representation, n_gram_range)
                     
                     # Fit and transform
-                    # vectorizador que se reutilizará para transformar nuevos textos (falta almacenarlo)
+                    # vectorizador que se reutilizará para transformar nuevos textos
                     vectorizer.fit(texts)
                     
                     X = vectorizer.transform(texts)
                     
                     # Save results
                     column_name = column.lower()
-                    save_vectorization_results(X, source, column_name, char_name, representation)
+                    save_vectorization_results(X, vectorizer, source, column_name, char_name, representation)
                     
                 except Exception as e:
                     print(f"Error al procesar {source}_{column}_{char_name}_{representation}: {e}")
